@@ -79,7 +79,7 @@ async function loadLive(){
 const upcomingNode=document.querySelector("#upcoming-matches");
 const upcomingStateNode=document.querySelector("#upcoming-state");
 const SKY_NOW_PAIRS=new Set(["venezia|bologna","inter|genoa","roma|monza","napoli|lecce","juventus|udinese","fiorentina|cagliari","como|bologna","parma|fiorentina","juventus|monza"]);
-function cleanTeamName(v){return teamName(v).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");}
+function cleanTeamName(v){return teamName(v).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\b(fc|ac|as|us|bc|cfc|calcio|milano|turin)\b/g,"").replace(/\b(19\d{2}|20\d{2})\b/g,"").replace(/[^a-z0-9]/g,"");}
 function tvInfo(m){
  const home=cleanTeamName(getPath(m,["home_team","home","homeTeam","teams.home"]));
  const away=cleanTeamName(getPath(m,["away_team","away","awayTeam","teams.away"]));
