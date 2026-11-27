@@ -19,7 +19,7 @@ function renderMatches(matches){
 }
 async function loadMatches(){
   try{
-    const response=await fetch("./data.json? t="+Date.now(),{cache:"no-store"});
+    const response=await fetch("./data.json?t="+Date.now(),{cache:"no-store"});
     if(!response.ok)throw new Error("Feed non ancora pubblicato");
     const payload=await response.json();
     if(!Array.isArray(payload.matches))throw new Error("Formato dati non valido");
