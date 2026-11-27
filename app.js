@@ -83,7 +83,7 @@ function cleanTeamName(v){return teamName(v).normalize("NFD").replace(/[\u0300-\
 function tvInfo(m){
  const home=cleanTeamName(getPath(m,["home_team","home","homeTeam","teams.home"]));
  const away=cleanTeamName(getPath(m,["away_team","away","awayTeam","teams.away"]));
- return SKY_NOW_PAIRS.has(home+"|"+away)||SKY_NOW_PAIRS.has(away+"|"+home)?"DAZN + Sky / NOW (co-esclusiva)":"DAZN";
+ return SKY_NOW_PAIRS.has(home+"|"+away)||SKY_NOW_PAIRS.has(away+"|"+home)?"DAZN + Sky / NOW (co-esclusiva)":"Emittente da confermare";
 }
 function matchDate(m){
  const raw=getPath(m,["start_time","kickoff","date","datetime","scheduled_at","start_at"]);
@@ -96,12 +96,12 @@ async function loadUpcoming(){
   const today=new Date(),requests=[];
   for(let i=0;i<10;i++){
    const d=new Date(today);d.setDate(today.getDate()+i);
-   const date=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-   requests.push(fetch("https://sportscore.com/api/v1/fixtures/?sport=football&date="+date+"&status=upcoming&limit=50&src=serie-a-live",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}));
+   const date=d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0");
+   requests.push(fetch("https://sportscore.com/api/v1/fixtures/?sport=football&date="+date+"&status=upcoming&competition="+encodeURIComponent(SERIE_A_SLUG)+"&limit=50&src=serie-a-live",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}));
   }
   const payloads=await Promise.all(requests);
-  const all=payloads.flatMap(p=>Array.isArray(p?.matches)?p.matches:(Array.isArray(p?.fixtures)?p.fixtures:[]));
-  const fixtures=all.filter(isSerieA).sort((a,b)=>(matchDate(a)?.getTime()||0)-(matchDate(b)?.getTime()||0));
+  const all=payloads.flatMap(p=>Array.isArray(p?.matches)?p.matches:(Array.isArray(p?.fixtures)?p.fixtures:(Array.isArray(p?.data)?p.data:[])));
+  const fixtures=all.filter(m=>isSerieA(m)||!getPath(m,["competition","competition.name","league","league.name"])).sort((a,b)=>(matchDate(a)?.getTime()||0)-(matchDate(b)?.getTime()||0));
   const unique=[...new Map(fixtures.map(m=>[String(getPath(m,["id","match_id","slug"])||JSON.stringify([m.home,m.away,matchDate(m)])),m])).values()];
   upcomingNode.replaceChildren();
   if(!unique.length){
@@ -113,7 +113,7 @@ async function loadUpcoming(){
    const top=document.createElement("div");top.className="upcoming-date";top.textContent=date?date.toLocaleDateString("it-IT",{weekday:"long",day:"2-digit",month:"long"})+" · "+date.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"Orario da definire";
    const matchup=document.createElement("div");matchup.className="upcoming-teams";matchup.textContent=home+" – "+away;
    const tv=document.createElement("div");tv.className="upcoming-tv";tv.textContent="📺 "+tvInfo(m);
-   const note=document.createElement("div");note.className="match-meta";note.textContent=tv.textContent.includes("Sky")?"Co-esclusiva Sky/NOW e DAZN.":"DAZN · verifica il palinsesto prima del calcio d'inizio.";
+   const note=document.createElement("div");note.className="match-meta";note.textContent=tv.textContent.includes("Sky")?"Co-esclusiva Sky/NOW e DAZN · verifica il palinsesto ufficiale.":"Palinsesto non ancora verificato: controlla DAZN/Sky prima del calcio d’inizio."
    card.append(top,matchup,tv,note);upcomingNode.append(card);
   });
   upcomingStateNode.textContent="SportScore · "+unique.length+" partite";
