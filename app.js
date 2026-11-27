@@ -31,7 +31,8 @@ function renderStandings(rows){
 function getPath(obj,paths){for(const path of paths){const value=path.split(".").reduce((v,k)=>v?.[k],obj);if(value!==undefined&&value!==null&&value!=="")return value;}return null;}
 function teamName(v){return typeof v==="string"?v:(v?.name||v?.short_name||v?.title||"");}
 function scoreText(m){const home=getPath(m,["home_score","scores.home","score.home","homeScore"]),away=getPath(m,["away_score","scores.away","score.away","awayScore"]);return home!==null&&away!==null?home+" - "+away:"vs";}
-function isSerieA(m){const c=getPath(m,["competition.name","league.name","tournament.name","competition.title","league.title"])||m.competition||m.league||m.tournament||"";const slug=getPath(m,["competition.slug","league.slug","tournament.slug","competition.id","league.id"])||"";return /italian serie a|serie a/i.test(String(c))||/serie[_-]?a/i.test(String(slug));}
+const SERIE_A_SLUG="4zp5rzghp5q82w1";
+function isSerieA(m){const slug=getPath(m,["competition.slug","league.slug","tournament.slug"])||"";const c=getPath(m,["competition.name","league.name","tournament.name","competition.title","league.title"])||"";return String(slug)===SERIE_A_SLUG||/^italian serie a$/i.test(String(c));}
 function flattenEvents(value,out=[]){if(!value||typeof value!=="object")return out;if(Array.isArray(value)){for(const x of value)flattenEvents(x,out);return out;}for(const [k,v] of Object.entries(value)){if(["events","timeline","incidents","match_events"].includes(k.toLowerCase())&&Array.isArray(v))out.push(...v);else if(v&&typeof v==="object")flattenEvents(v,out);}return out;}
 function eventId(e){return String(getPath(e,["id","event_id","uid"])||[e.type,e.minute,e.player?.name,e.player_name,e.time].filter(Boolean).join("-"));}
 function eventText(e){return [e.minute?e.minute+"'":e.time||"",e.type||e.event_type||e.detail||"Evento",teamName(e.player)||e.player_name||e.scorer?.name||""].filter(Boolean).join(" · ");}
@@ -92,7 +93,7 @@ async function loadUpcoming(){
   for(let i=0;i<14;i++){
    const d=new Date(today);d.setDate(today.getDate()+i);
    const date=d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0");
-   requests.push(fetch("https://sportscore.com/api/v1/fixtures/?sport=football&date="+date+"&status=upcoming&limit=50&src=serie-a-live",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}));
+   requests.push(fetch("https://sportscore.com/api/v1/fixtures/?sport=football&date="+date+"&status=upcoming&competition="+SERIE_A_SLUG+"&limit=50&src=serie-a-live",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}));
   }
   const payloads=await Promise.all(requests);
   const all=payloads.flatMap(p=>Array.isArray(p?.matches)?p.matches:(Array.isArray(p?.fixtures)?p.fixtures:(Array.isArray(p?.data)?p.data:[])));
