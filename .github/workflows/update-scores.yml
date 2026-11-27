@@ -43,7 +43,7 @@ jobs:
             const matches = payload.map(item => ({
               home: item.home_team?.name || 'Casa',
               away: item.away_team?.name || 'Trasferta',
-              score: item.typeof item.home_score !== 'number' || typeof item.away_score !== 'number'
+              score: typeof item.home_score !== 'number' || typeof item.away_score !== 'number'
                 ? 'vs' : `${item.home_score} - ${item.away_score}`,
               status: item.status === 'final' ? 'Terminata'
                 : item.status === 'in_progress' ? 'In corso (punteggio live non incluso nel piano gratuito)'
