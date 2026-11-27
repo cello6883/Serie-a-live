@@ -75,9 +75,58 @@ async function loadLive(){
     console.warn("SportScore:",error);
   }finally{clearTimeout(timeout);}
 }
+
+const upcomingNode=document.querySelector("#upcoming-matches");
+const upcomingStateNode=document.querySelector("#upcoming-state");
+const SKY_NOW_PAIRS=new Set(["venezia|bologna","inter|genoa","roma|monza","napoli|lecce","juventus|udinese","fiorentina|cagliari","como|bologna","parma|fiorentina","juventus|monza"]);
+function cleanTeamName(v){return teamName(v).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");}
+function tvInfo(m){
+ const home=cleanTeamName(getPath(m,["home_team","home","homeTeam","teams.home"]));
+ const away=cleanTeamName(getPath(m,["away_team","away","awayTeam","teams.away"]));
+ return SKY_NOW_PAIRS.has(home+"|"+away)||SKY_NOW_PAIRS.has(away+"|"+home)?"DAZN + Sky / NOW (co-esclusiva)":"DAZN";
+}
+function matchDate(m){
+ const raw=getPath(m,["start_time","kickoff","date","datetime","scheduled_at","start_at"]);
+ if(!raw)return null;const d=new Date(raw);return Number.isNaN(d.getTime())?null:d;
+}
+async function loadUpcoming(){
+ if(!upcomingNode)return;
+ upcomingStateNode.textContent="Aggiornamento calendario…";
+ try{
+  const today=new Date(),requests=[];
+  for(let i=0;i<10;i++){
+   const d=new Date(today);d.setDate(today.getDate()+i);
+   const date=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+   requests.push(fetch("https://sportscore.com/api/v1/fixtures/?sport=football&date="+date+"&status=upcoming&limit=50&src=serie-a-live",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}));
+  }
+  const payloads=await Promise.all(requests);
+  const all=payloads.flatMap(p=>Array.isArray(p?.matches)?p.matches:(Array.isArray(p?.fixtures)?p.fixtures:[]));
+  const fixtures=all.filter(isSerieA).sort((a,b)=>(matchDate(a)?.getTime()||0)-(matchDate(b)?.getTime()||0));
+  const unique=[...new Map(fixtures.map(m=>[String(getPath(m,["id","match_id","slug"])||JSON.stringify([m.home,m.away,matchDate(m)])),m])).values()];
+  upcomingNode.replaceChildren();
+  if(!unique.length){
+   upcomingNode.innerHTML='<div class="empty-state"><h3>Calendario non ancora disponibile</h3><p>Non abbiamo ricevuto le prossime partite di Serie A dal servizio. Riproveremo automaticamente.</p></div>';
+  }else unique.forEach(m=>{
+   const home=teamName(getPath(m,["home_team","home","homeTeam","teams.home"]))||"Casa";
+   const away=teamName(getPath(m,["away_team","away","awayTeam","teams.away"]))||"Trasferta";
+   const date=matchDate(m),card=document.createElement("article");card.className="match-card upcoming-card";
+   const top=document.createElement("div");top.className="upcoming-date";top.textContent=date?date.toLocaleDateString("it-IT",{weekday:"long",day:"2-digit",month:"long"})+" · "+date.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"Orario da definire";
+   const matchup=document.createElement("div");matchup.className="upcoming-teams";matchup.textContent=home+" – "+away;
+   const tv=document.createElement("div");tv.className="upcoming-tv";tv.textContent="📺 "+tvInfo(m);
+   const note=document.createElement("div");note.className="match-meta";note.textContent=tv.textContent.includes("Sky")?"Co-esclusiva Sky/NOW e DAZN.":"DAZN · verifica il palinsesto prima del calcio d'inizio.";
+   card.append(top,matchup,tv,note);upcomingNode.append(card);
+  });
+  upcomingStateNode.textContent="SportScore · "+unique.length+" partite";
+ }catch(error){
+  upcomingStateNode.textContent="Calendario non disponibile";
+  upcomingNode.innerHTML='<div class="empty-state"><h3>Non riesco a caricare il calendario</h3><p>Riproveremo automaticamente.</p></div>';
+  console.warn("Calendario Serie A:",error);
+ }
+}
+
 async function loadMatches(){
   try{const response=await fetch("./data.json?t="+Date.now(),{cache:"no-store"});if(!response.ok)throw new Error("Feed non ancora pubblicato");const payload=await response.json();if(!Array.isArray(payload.matches))throw new Error("Formato dati non valido");stateNode.textContent="Aggiornato "+(payload.updatedAt?new Date(payload.updatedAt).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"");renderMatches(payload.matches);renderStandings(payload.standings);}catch(error){stateNode.textContent="In attesa del primo aggiornamento";}
 }
 notifyButton.addEventListener("click",async()=>{if(!("Notification"in window)){notifyButton.textContent="Non supportate";return;}const permission=await Notification.requestPermission();notifyButton.textContent=permission==="granted"?"Notifiche autorizzate":"Notifiche non attive";notifyButton.disabled=permission==="granted";});
 if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
-loadMatches();loadLive();setInterval(loadMatches,60000);setInterval(loadLive,60000);
+loadMatches();loadLive();loadUpcoming();setInterval(loadMatches,60000);setInterval(loadLive,60000);setInterval(loadUpcoming,600000);
