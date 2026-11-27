@@ -5,7 +5,7 @@ const notifyButton=document.querySelector("#notify-button");
 const liveNode=document.querySelector("#live-matches");
 const liveStateNode=document.querySelector("#live-state");
 const SERIE_A_SLUG="4zp5rzghp5q82w1";
-const SPORT_URL="https://sportscore.com/api/widget/matches/?sport=football&limit=50";
+const SPORT_URL="https://sportscore.com/api/widget/matches/?sport=football&limit=50&src=serie-a-live";
 function renderMatches(matches){
   if(!matches.length){matchesNode.innerHTML='<div class="empty-state"><span class="ball">⚽</span><h3>Nessuna partita oggi</h3><p>Non risultano partite di Serie A nel calendario di oggi.</p></div>';return;}
   matchesNode.replaceChildren(...matches.map(match=>{
@@ -31,7 +31,7 @@ function renderStandings(rows){
 function getPath(obj,paths){for(const path of paths){const value=path.split(".").reduce((v,k)=>v?.[k],obj);if(value!==undefined&&value!==null&&value!=="")return value;}return null;}
 function teamName(v){return typeof v==="string"?v:(v?.name||v?.short_name||v?.title||"");}
 function scoreText(m){const home=getPath(m,["home_score","scores.home","score.home","homeScore"]),away=getPath(m,["away_score","scores.away","score.away","awayScore"]);return home!==null&&away!==null?home+" - "+away:"vs";}
-function isSerieA(m){const c=getPath(m,["competition.name","league.name","tournament.name","competition.title","league.title"])||m.competition||m.league||"";const slug=getPath(m,["competition.slug","league.slug","tournament.slug","competition.id","league.id"])||"";return /italian serie a|serie a/i.test(String(c))||String(slug).includes(SERIE_A_SLUG);}
+function isSerieA(m){const c=getPath(m,["competition.name","league.name","tournament.name","competition.title","league.title"])||m.competition||m.league||m.tournament||"";const slug=getPath(m,["competition.slug","league.slug","tournament.slug","competition.id","league.id"])||"";return /italian serie a|serie a/i.test(String(c))||String(slug).includes(SERIE_A_SLUG);}
 function flattenEvents(value,out=[]){if(!value||typeof value!=="object")return out;if(Array.isArray(value)){for(const x of value)flattenEvents(x,out);return out;}for(const [k,v] of Object.entries(value)){if(["events","timeline","incidents","match_events"].includes(k.toLowerCase())&&Array.isArray(v))out.push(...v);else if(v&&typeof v==="object")flattenEvents(v,out);}return out;}
 function eventId(e){return String(getPath(e,["id","event_id","uid"])||[e.type,e.minute,e.player?.name,e.player_name,e.time].filter(Boolean).join("-"));}
 function eventText(e){return [e.minute?e.minute+"'":e.time||"",e.type||e.event_type||e.detail||"Evento",teamName(e.player)||e.player_name||e.scorer?.name||""].filter(Boolean).join(" · ");}
@@ -54,7 +54,7 @@ async function loadLive(){
     const response=await fetch(SPORT_URL,{cache:"no-store",signal:controller.signal});
     if(!response.ok)throw new Error("Risposta HTTP "+response.status);
     const payload=await response.json();
-    const all=Array.isArray(payload.matches)?payload.matches:[];
+    const all=Array.isArray(payload?.matches)?payload.matches:(Array.isArray(payload)?payload:[]);
     const serie=all.filter(isSerieA);
     liveNode.replaceChildren();
     if(!serie.length){
