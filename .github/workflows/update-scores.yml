@@ -1,0 +1,86 @@
+name: Update Serie A scores
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/20 * * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  update-scores:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Fetch Serie A fixtures
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          if [ -z "$API_FOOTBALL_KEY" ]; then
+            echo "Missing API_FOOTBALL_KEY repository secret"
+            exit 1
+          fi
+          node <<'NODE'
+          const fs = require('fs');
+          const parts = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit'
+          }).formatToParts(new Date());
+          const get = type => parts.find(p => p.type === type).value;
+          const year = Number(get('year'));
+          const month = Number(get('month'));
+          const date = `${year}-${get('month')}-${get('day')}`;
+          const season = month >= 7 ? year : year - 1;
+          (async () => {
+            const url = new URL('https://v3.football.api-sports.io/fixtures');
+            url.search = new URLSearchParams({
+              league: '135', season: String(season), date, timezone: 'Europe/Rome'
+            });
+            const response = await fetch(url, {
+              headers: { 'x-apisports-key': process.env.API_FOOTBALL_KEY }
+            });
+            if (!response.ok) throw new Error(`API-Football HTTP ${response.status}`);
+            const payload = await response.json();
+            if (payload.errors && Object.keys(payload.errors).length) {
+              throw new Error(JSON.stringify(payload.errors));
+            }
+            const matches = (payload.response || []).map(item => {
+              const fixture = item.fixture || {};
+              const events = (item.events || []).map(event => {
+                const minute = event.time?.elapsed != null ? `${event.time.elapsed}' ` : '';
+                const player = event.player?.name || '';
+                const assist = event.assist?.name ? ` (assist: ${event.assist.name})` : '';
+                let label = event.detail || event.type || 'Evento';
+                if (event.type === 'Goal') label = `⚽ ${player}${assist}`;
+                else if (event.type === 'Card') label = `${event.detail === 'Red Card' ? '🟥' : '🟨'} ${player}`;
+                else if (event.type === 'subst') label = `🔁 ${event.player?.name || ''} → ${event.assist?.name || ''}`;
+                return minute + label;
+              });
+              const homeGoals = item.goals?.home;
+              const awayGoals = item.goals?.away;
+              return {
+                home: item.teams?.home?.name || 'Casa',
+                away: item.teams?.away?.name || 'Trasferta',
+                score: homeGoals == null || awayGoals == null ? 'vs' : `${homeGoals} - ${awayGoals}`,
+                status: [fixture.status?.long, fixture.status?.elapsed != null ? `${fixture.status.elapsed}'` : ''].filter(Boolean).join(' · '),
+                events
+              };
+            });
+            fs.writeFileSync('data.json', JSON.stringify({
+              updatedAt: new Date().toISOString(), date, matches
+            }, null, 2) + '\n');
+            console.log(`Saved ${matches.length} fixtures for ${date}`);
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
+      - name: Publish updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          if git diff --cached --quiet; then
+            echo "No data changes"
+          else
+            git commit -m "Update Serie A scores"
+            git push
+          fi
