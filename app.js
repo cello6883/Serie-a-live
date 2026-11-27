@@ -36,7 +36,7 @@ function norm(v){return String(v??"").normalize("NFD").replace(/[\\u0300-\\u036f
 function isSerieA(m){
  const slug=getPath(m,["competition.slug","league.slug","tournament.slug","competition_slug","league_slug","tournament_slug"])||"";
  const name=getPath(m,["competition.name","league.name","tournament.name","competition.title","league.title","competition_name","league_name","tournament_name"])||"";
- const country=getPath(m,["competition.country.name","league.country.name","tournament.country.name","competition.country","league.country","tournament.country","country.name","country","country_name","competition_country","league_country"])||"";
+ const country=getPath(m,["competition.country.name","league.country.name","tournament.country.name","country.name","competition.country.code","league.country.code","country.code","competition.country.iso_code","league.country.iso_code","country.iso_code","country_name","competition_country","league_country"])||"";
  const c=norm(country),n=norm(name);
  if(c && !["italy","italia","ita"].includes(c)) return false;
  if(String(slug)===SERIE_A_SLUG) return true;
