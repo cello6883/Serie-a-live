@@ -32,7 +32,20 @@ function getPath(obj,paths){for(const path of paths){const value=path.split(".")
 function teamName(v){return typeof v==="string"?v:(v?.name||v?.short_name||v?.title||"");}
 function scoreText(m){const home=getPath(m,["home_score","scores.home","score.home","homeScore"]),away=getPath(m,["away_score","scores.away","score.away","awayScore"]);return home!==null&&away!==null?home+" - "+away:"vs";}
 const SERIE_A_SLUG="4zp5rzghp5q82w1";
-function isSerieA(m){const slug=getPath(m,["competition.slug","league.slug","tournament.slug"])||"";const c=getPath(m,["competition.name","league.name","tournament.name","competition.title","league.title"])||"";return String(slug)===SERIE_A_SLUG||/^italian serie a$/i.test(String(c));}
+function norm(v){return String(v??"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").trim().toLowerCase();}
+function isSerieA(m){
+ const slug=getPath(m,["competition.slug","league.slug","tournament.slug","competition_slug","league_slug","tournament_slug"])||"";
+ const name=getPath(m,["competition.name","league.name","tournament.name","competition.title","league.title","competition_name","league_name","tournament_name"])||"";
+ const country=getPath(m,["competition.country.name","league.country.name","tournament.country.name","competition.country","league.country","tournament.country","country.name","country","country_name","competition_country","league_country"])||"";
+ const c=norm(country),n=norm(name);
+ if(c && !["italy","italia","ita"].includes(c)) return false;
+ if(String(slug)===SERIE_A_SLUG) return true;
+ return n==="italian serie a" || (n==="serie a" && ["italy","italia","ita"].includes(c));
+}
+function extractFixtures(payload){
+ const candidates=[payload?.matches,payload?.fixtures,payload?.data?.matches,payload?.data?.fixtures,payload?.data,payload?.results];
+ return candidates.find(Array.isArray)||[];
+}
 function flattenEvents(value,out=[]){if(!value||typeof value!=="object")return out;if(Array.isArray(value)){for(const x of value)flattenEvents(x,out);return out;}for(const [k,v] of Object.entries(value)){if(["events","timeline","incidents","match_events"].includes(k.toLowerCase())&&Array.isArray(v))out.push(...v);else if(v&&typeof v==="object")flattenEvents(v,out);}return out;}
 function eventId(e){return String(getPath(e,["id","event_id","uid"])||[e.type,e.minute,e.player?.name,e.player_name,e.time].filter(Boolean).join("-"));}
 function eventText(e){return [e.minute?e.minute+"'":e.time||"",e.type||e.event_type||e.detail||"Evento",teamName(e.player)||e.player_name||e.scorer?.name||""].filter(Boolean).join(" · ");}
@@ -96,7 +109,7 @@ async function loadUpcoming(){
    requests.push(fetch("https://sportscore.com/api/v1/fixtures/?sport=football&date="+date+"&status=upcoming&competition="+SERIE_A_SLUG+"&limit=50&src=serie-a-live",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}));
   }
   const payloads=await Promise.all(requests);
-  const all=payloads.flatMap(p=>Array.isArray(p?.matches)?p.matches:(Array.isArray(p?.fixtures)?p.fixtures:(Array.isArray(p?.data)?p.data:[])));
+  const all=payloads.flatMap(extractFixtures);
   const fixtures=all.filter(m=>isSerieA(m)).sort((a,b)=>(matchDate(a)?.getTime()||0)-(matchDate(b)?.getTime()||0));
   const unique=[...new Map(fixtures.map(m=>[String(getPath(m,["id","match_id","slug"])||JSON.stringify([m.home,m.away,matchDate(m)])),m])).values()];
   upcomingNode.replaceChildren();
