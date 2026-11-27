@@ -1,4 +1,4 @@
-const CACHE_NAME = "serie-a-live-v11";
+const CACHE_NAME = "serie-a-live-v12";
 const BASE = new URL("./", self.registration.scope);
 const APP_FILES = ["", "index.html", "styles.css", "app.js", "manifest.webmanifest", "icons/icon.svg"].map(path => new URL(path, BASE).toString());
 
