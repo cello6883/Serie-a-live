@@ -89,7 +89,7 @@ jobs:
             fs.writeFileSync(dataPath, JSON.stringify({
               updatedAt: new Date().toISOString(), date, matches, standings, standingsDate,
               provider: 'API Ninjas', note: 'Il piano gratuito mostra il risultato finale a partita conclusa; non fornisce punteggio live, minuto o eventi.'
-            }, null, 2) + '\\n');
+            }, null, 2) + '\n');
             console.log(`Saved ${matches.length} Serie A fixtures for ${date}`);
           })().catch(error => { console.error(error); process.exit(1); });
           NODE
