@@ -31,7 +31,7 @@ function renderStandings(rows){
 function getPath(obj,paths){for(const path of paths){const value=path.split(".").reduce((v,k)=>v?.[k],obj);if(value!==undefined&&value!==null&&value!=="")return value;}return null;}
 function teamName(v){return typeof v==="string"?v:(v?.name||v?.short_name||v?.title||"");}
 function scoreText(m){const home=getPath(m,["home_score","scores.home","score.home","homeScore"]),away=getPath(m,["away_score","scores.away","score.away","awayScore"]);return home!==null&&away!==null?home+" - "+away:"vs";}
-function isSerieA(m){const c=getPath(m,["competition.name","league.name","tournament.name","competition.title","league.title"])||"";const slug=getPath(m,["competition.slug","league.slug","tournament.slug","competition.id","league.id"])||"";return /italian serie a|serie a/i.test(String(c))||String(slug).includes(SERIE_A_SLUG);}
+function isSerieA(m){const c=getPath(m,["competition.name","league.name","tournament.name","competition.title","league.title"])||m.competition||m.league||"";const slug=getPath(m,["competition.slug","league.slug","tournament.slug","competition.id","league.id"])||"";return /italian serie a|serie a/i.test(String(c))||String(slug).includes(SERIE_A_SLUG);}
 function flattenEvents(value,out=[]){if(!value||typeof value!=="object")return out;if(Array.isArray(value)){for(const x of value)flattenEvents(x,out);return out;}for(const [k,v] of Object.entries(value)){if(["events","timeline","incidents","match_events"].includes(k.toLowerCase())&&Array.isArray(v))out.push(...v);else if(v&&typeof v==="object")flattenEvents(v,out);}return out;}
 function eventId(e){return String(getPath(e,["id","event_id","uid"])||[e.type,e.minute,e.player?.name,e.player_name,e.time].filter(Boolean).join("-"));}
 function eventText(e){return [e.minute?e.minute+"'":e.time||"",e.type||e.event_type||e.detail||"Evento",teamName(e.player)||e.player_name||e.scorer?.name||""].filter(Boolean).join(" · ");}
@@ -47,23 +47,33 @@ async function checkGoals(match){
   }catch(e){console.warn("Dettagli live non disponibili",e);}
 }
 async function loadLive(){
+  liveStateNode.textContent="Contatto SportScore…";
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),12000);
   try{
-    const response=await fetch(SPORT_URL,{cache:"no-store"});if(!response.ok)throw new Error("SportScore non raggiungibile");
-    const payload=await response.json();const all=Array.isArray(payload.matches)?payload.matches:[];
+    const response=await fetch(SPORT_URL,{cache:"no-store",signal:controller.signal});
+    if(!response.ok)throw new Error("Risposta HTTP "+response.status);
+    const payload=await response.json();
+    const all=Array.isArray(payload.matches)?payload.matches:[];
     const serie=all.filter(isSerieA);
     liveNode.replaceChildren();
-    if(!serie.length){liveNode.innerHTML='<div class="empty-state"><h3>Nessuna partita di Serie A in diretta</h3><p>Il collegamento a SportScore è attivo. Le partite appariranno qui quando il servizio le pubblicherà.</p></div>';}
-    else serie.forEach(m=>{
+    if(!serie.length){
+      liveNode.innerHTML='<div class="empty-state"><h3>Nessuna partita di Serie A in diretta</h3><p>Il servizio risponde, ma al momento non segnala partite di Serie A.</p></div>';
+    }else serie.forEach(m=>{
       const card=document.createElement("article");card.className="match-card";
       const home=document.createElement("div");home.className="team";home.textContent=teamName(getPath(m,["home_team","home","homeTeam","teams.home"]))||"Casa";
       const score=document.createElement("div");score.className="score";score.textContent=scoreText(m);
       const away=document.createElement("div");away.className="team";away.textContent=teamName(getPath(m,["away_team","away","awayTeam","teams.away"]))||"Trasferta";
-      const meta=document.createElement("div");meta.className="match-meta";meta.textContent=[getPath(m,["status","status_long","state"])||"Diretta",getPath(m,["minute","time.elapsed","elapsed"]) ? getPath(m,["minute","time.elapsed","elapsed"])+"'":""].filter(Boolean).join(" · ");
+      const meta=document.createElement("div");meta.className="match-meta";meta.textContent=[m.status||"Diretta",m.time||""].filter(Boolean).join(" · ");
       card.append(home,score,away,meta);liveNode.append(card);
       if(/live|in.progress|1st half|2nd half|half.time/i.test(String(meta.textContent)))checkGoals(m);
     });
     liveStateNode.textContent="SportScore · aggiornato "+new Date().toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
-  }catch(error){liveStateNode.textContent="Diretta temporaneamente non disponibile";console.warn(error);}
+  }catch(error){
+    liveStateNode.textContent=error.name==="AbortError"?"SportScore non risponde (timeout)":"Diretta non disponibile";
+    liveNode.innerHTML='<div class="empty-state"><h3>Diretta non raggiungibile</h3><p>Riproveremo automaticamente tra un minuto.</p></div>';
+    console.warn("SportScore:",error);
+  }finally{clearTimeout(timeout);}
 }
 async function loadMatches(){
   try{const response=await fetch("./data.json?t="+Date.now(),{cache:"no-store"});if(!response.ok)throw new Error("Feed non ancora pubblicato");const payload=await response.json();if(!Array.isArray(payload.matches))throw new Error("Formato dati non valido");stateNode.textContent="Aggiornato "+(payload.updatedAt?new Date(payload.updatedAt).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"");renderMatches(payload.matches);renderStandings(payload.standings);}catch(error){stateNode.textContent="In attesa del primo aggiornamento";}
