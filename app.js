@@ -42,7 +42,7 @@ async function checkGoals(match){
     if(!r.ok)return;const detail=await r.json();const events=flattenEvents(detail);
     const key="serie-a-live-events-"+slug;let seen=[];try{seen=JSON.parse(localStorage.getItem(key)||"[]");}catch{}
     const current=events.map(eventId);const goals=events.filter(e=>/goal|penalty scored|own goal/i.test(String(e.type||e.event_type||e.detail||"")));
-    for(const goal of goals){const id=eventId(goal);if(!seen.includes(id)&&"Notification"in window&&Notification.permission==="granted"){new Notification("⚽ Gol in Serie A",{body:eventText(goal),icon:"./icons/icon.svg"});}}
+    if(seen.length){for(const goal of goals){const id=eventId(goal);if(!seen.includes(id)&&"Notification"in window&&Notification.permission==="granted"){new Notification("⚽ Gol in Serie A",{body:eventText(goal),icon:"./icons/icon.svg"});}}}
     localStorage.setItem(key,JSON.stringify(current.slice(-100)));
   }catch(e){console.warn("Dettagli live non disponibili",e);}
 }
