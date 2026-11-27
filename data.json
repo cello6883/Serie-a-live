@@ -1,5 +1,17 @@
 {
-  "updatedAt": null,
-  "date": null,
-  "matches": []
-}
+  "updatedAt": "2026-11-27T21:39:47.034Z",
+  "date": "2026-11-27",
+  "matches": [
+    {
+      "home": "Venezia",
+      "away": "Bologna",
+      "score": "0 - 0",
+      "status": "Terminata",
+      "events": [],
+      "date": "2026-11-27",
+      "gameId": "seriea-20261127-bol-ven"
+    }
+  ],
+  "provider": "API Ninjas",
+  "note": "Il piano gratuito mostra il risultato finale a partita conclusa; non fornisce punteggio live, minuto o eventi."
+}\n
