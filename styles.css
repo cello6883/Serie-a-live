@@ -4,3 +4,5 @@
 .live-section{margin:0 0 42px}.live-section .match-card{border-color:#326b59}.live-section .match-meta{color:var(--accent)}footer a{color:var(--accent);text-decoration:none;font-weight:700}
 
 .upcoming-section{margin:0 0 46px}.upcoming-card{grid-template-columns:1fr;gap:8px}.upcoming-date{font-size:12px;color:var(--muted);text-transform:capitalize}.upcoming-teams{font-size:18px;font-weight:800}.upcoming-tv{font-size:14px;color:var(--accent);font-weight:750}.upcoming-card .match-meta{margin-top:3px}
+
+.update-card{grid-template-columns:1fr auto 1fr}.update-card .upcoming-date{grid-column:1/-1}.update-card .match-meta{grid-column:1/-1}
