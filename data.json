@@ -1,15 +1,33 @@
 {
-  "updatedAt": "2026-11-27T21:42:10.086Z",
-  "date": "2026-11-27",
+  "updatedAt": "2026-11-28T03:30:34.613Z",
+  "date": "2026-11-28",
   "matches": [
     {
-      "home": "Venezia",
-      "away": "Bologna",
-      "score": "0 - 0",
-      "status": "Terminata",
+      "home": "Frosinone",
+      "away": "Parma",
+      "score": "vs",
+      "status": "15:00",
       "events": [],
-      "date": "2026-11-27",
-      "gameId": "seriea-20261127-bol-ven"
+      "date": "2026-11-28",
+      "gameId": "seriea-20261128-par-fro"
+    },
+    {
+      "home": "Torino",
+      "away": "Lazio",
+      "score": "vs",
+      "status": "18:00",
+      "events": [],
+      "date": "2026-11-28",
+      "gameId": "seriea-20261128-laz-tor"
+    },
+    {
+      "home": "Internazionale",
+      "away": "Genoa",
+      "score": "vs",
+      "status": "20:45",
+      "events": [],
+      "date": "2026-11-28",
+      "gameId": "seriea-20261128-gen-int"
     }
   ],
   "standings": [
@@ -99,6 +117,18 @@
     },
     {
       "position": 8,
+      "team": "Bologna",
+      "played": 13,
+      "wins": 5,
+      "draws": 4,
+      "losses": 4,
+      "goalsFor": 17,
+      "goalsAgainst": 15,
+      "goalDifference": 2,
+      "points": 19
+    },
+    {
+      "position": 9,
       "team": "Napoli",
       "played": 12,
       "wins": 5,
@@ -107,18 +137,6 @@
       "goalsFor": 19,
       "goalsAgainst": 14,
       "goalDifference": 5,
-      "points": 18
-    },
-    {
-      "position": 9,
-      "team": "Bologna",
-      "played": 12,
-      "wins": 5,
-      "draws": 3,
-      "losses": 4,
-      "goalsFor": 17,
-      "goalsAgainst": 15,
-      "goalDifference": 2,
       "points": 18
     },
     {
@@ -231,6 +249,18 @@
     },
     {
       "position": 19,
+      "team": "Venezia",
+      "played": 13,
+      "wins": 2,
+      "draws": 1,
+      "losses": 10,
+      "goalsFor": 8,
+      "goalsAgainst": 25,
+      "goalDifference": -17,
+      "points": 7
+    },
+    {
+      "position": 20,
       "team": "Udinese",
       "played": 12,
       "wins": 1,
@@ -240,21 +270,9 @@
       "goalsAgainst": 26,
       "goalDifference": -13,
       "points": 6
-    },
-    {
-      "position": 20,
-      "team": "Venezia",
-      "played": 12,
-      "wins": 2,
-      "draws": 0,
-      "losses": 10,
-      "goalsFor": 8,
-      "goalsAgainst": 25,
-      "goalDifference": -17,
-      "points": 6
     }
   ],
-  "standingsDate": "2026-11-27",
+  "standingsDate": "2026-11-28",
   "provider": "API Ninjas",
   "note": "Il piano gratuito mostra il risultato finale a partita conclusa; non fornisce punteggio live, minuto o eventi."
 }
