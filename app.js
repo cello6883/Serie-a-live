@@ -188,7 +188,7 @@ async function loadUpcoming(){
 }
 
 async function loadMatches(){
-  try{const response=await fetch("./data.json?t="+Date.now(),{cache:"no-store"});if(!response.ok)throw new Error("Feed non ancora pubblicato");const payload=await response.json();if(!Array.isArray(payload.matches))throw new Error("Formato dati non valido");stateNode.textContent="Aggiornato "+(payload.updatedAt?new Date(payload.updatedAt).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"");renderMatches(payload.matches);renderStandings(payload.standings);}catch(error){stateNode.textContent="In attesa del primo aggiornamento";}
+  try{const response=await fetch("./data.json?t="+Date.now(),{cache:"no-store"});if(!response.ok)throw new Error("Feed non ancora pubblicato");const payload=await response.json();if(!Array.isArray(payload.matches))throw new Error("Formato dati non valido");stateNode.textContent="Classifica aggiornata "+(payload.updatedAt?new Date(payload.updatedAt).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"");renderStandings(payload.standings);}catch(error){stateNode.textContent="In attesa del primo aggiornamento";}
 }
 notifyButton.addEventListener("click",async()=>{if(!("Notification"in window)){notifyButton.textContent="Non supportate";return;}const permission=await Notification.requestPermission();notifyButton.textContent=permission==="granted"?"Notifiche autorizzate":"Notifiche non attive";notifyButton.disabled=permission==="granted";});
 if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
