@@ -29,10 +29,10 @@ function renderStandings(rows){
   table.append(tbody);standingsNode.replaceChildren(table);
 }
 function getPath(obj,paths){for(const path of paths){const value=path.split(".").reduce((v,k)=>v?.[k],obj);if(value!==undefined&&value!==null&&value!=="")return value;}return null;}
-function teamName(v){return typeof v==="string"?v:(v?.name||v?.short_name||v?.title||"");}
-function scoreText(m){const home=getPath(m,["providerHomeScore","homeScorePush","home_score","scores.home","score.home","homeScore"]),away=getPath(m,["providerAwayScore","awayScorePush","away_score","scores.away","score.away","awayScore"]);return home!==null&&away!==null?home+" - "+away:"vs";}
+function teamName(v){return typeof v==="string"?v:(v?.name||v?.short_name||v?.shortName||v?.officialName||v?.title||"");}
+function scoreText(m){const home=getPath(m,["providerHomeScore","homeScorePush","home_score","scores.home","score.home","home.score","homeScore","home_team.score"]),away=getPath(m,["providerAwayScore","awayScorePush","away_score","scores.away","score.away","away.score","awayScore","away_team.score"]);return home!==null&&away!==null?home+" - "+away:"vs";}
 const SERIE_A_SLUG="4zp5rzghp5q82w1";
-function norm(v){return String(v??"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").trim().toLowerCase();}
+function norm(v){return String(v??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase();}
 function isSerieA(m){
  const slug=getPath(m,["competition.slug","league.slug","tournament.slug","competition_slug","league_slug","tournament_slug"])||"";
  const name=getPath(m,["competition.name","league.name","tournament.name","competition.title","league.title","competition_name","league_name","tournament_name"])||"";
@@ -171,7 +171,7 @@ async function getOfficialRound(){
 function officialTeam(m,side){
  return teamName(m?.[side])||m?.[side]?.officialName||m?.[side]?.mediaName||"Squadra";
 }
-function officialStatus(m){return String(getPath(m,["status.name","status.type","status"])||"").toUpperCase();}
+function officialStatus(m){return String(getPath(m,["status.name","status.type","status.code","status.status","status"])||"").toUpperCase().replace(/[ -]/g,"_");}
 function officialFinished(m){return ["FINISHED","FULL_TIME","FT","ENDED","COMPLETED"].includes(officialStatus(m));}
 function officialUpcoming(m){return ["UPCOMING","SCHEDULED","FIXTURE","NOT_STARTED"].includes(officialStatus(m));}
 async function loadUpdates(){
@@ -208,7 +208,7 @@ const upcomingStateNode=document.querySelector("#upcoming-state");
 function cleanTeamName(v){return teamName(v).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\b(fc|ac|as|us|bc|cfc|calcio|milano|turin)\b/g,"").replace(/\b(19\d{2}|20\d{2})\b/g,"").replace(/[^a-z0-9]/g,"");}
 function tvInfo(){return "Emittente da confermare";}
 function matchDate(m){
- const raw=getPath(m,["matchDateUtc","matchDateLocal","start_time","kickoff","date","datetime","scheduled_at","start_at","fixture.date"]);
+ const raw=getPath(m,["matchDateUtc","matchDateLocal","matchDate","startDateUtc","start_time","kickoff","date","datetime","scheduled_at","start_at","fixture.date"]);
  if(!raw)return null;const d=new Date(raw);return Number.isNaN(d.getTime())?null:d;
 }
 function roundKey(m){
@@ -246,6 +246,6 @@ async function loadUpcoming(){
 async function loadMatches(){
   try{const response=await fetch("./data.json?t="+Date.now(),{cache:"no-store"});if(!response.ok)throw new Error("Feed non ancora pubblicato");const payload=await response.json();if(!Array.isArray(payload.matches))throw new Error("Formato dati non valido");stateNode.textContent="Classifica aggiornata "+(payload.updatedAt?new Date(payload.updatedAt).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"");renderStandings(payload.standings);}catch(error){stateNode.textContent="In attesa del primo aggiornamento";}
 }
-notifyButton.addEventListener("click",async()=>{if(!("Notification"in window)){notifyButton.textContent="Non supportate";return;}const permission=await Notification.requestPermission();notifyButton.textContent=permission==="granted"?"Notifiche autorizzate":"Notifiche non attive";notifyButton.disabled=permission==="granted";});
+notifyButton.addEventListener("click",async()=>{if(!("Notification"in window)){notifyButton.textContent="Non supportate";return;}const permission=await Notification.requestPermission();notifyButton.textContent=permission==="granted"?"Avvisi attivi (app aperta)":"Avvisi non attivi";notifyButton.disabled=permission==="granted";});
 if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 loadMatches();loadLive();loadUpcoming();loadUpdates();setInterval(loadMatches,60000);setInterval(loadLive,60000);setInterval(loadUpcoming,600000);setInterval(loadUpdates,600000);
