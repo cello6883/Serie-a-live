@@ -149,8 +149,13 @@ const upcomingStateNode=document.querySelector("#upcoming-state");
 function cleanTeamName(v){return teamName(v).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\b(fc|ac|as|us|bc|cfc|calcio|milano|turin)\b/g,"").replace(/\b(19\d{2}|20\d{2})\b/g,"").replace(/[^a-z0-9]/g,"");}
 function tvInfo(){return "Emittente da confermare";}
 function matchDate(m){
- const raw=getPath(m,["start_time","kickoff","date","datetime","scheduled_at","start_at"]);
+ const raw=getPath(m,["start_time","kickoff","date","datetime","scheduled_at","start_at","fixture.date"]);
  if(!raw)return null;const d=new Date(raw);return Number.isNaN(d.getTime())?null:d;
+}
+function roundKey(m){
+ const value=getPath(m,["round.name","round","round_name","matchday.name","matchday","stage.round","competition.round"]);
+ if(value===null)return "";
+ return String(typeof value==="object"?(value.name||value.number||value.id||""):value).trim().toLowerCase();
 }
 async function loadUpcoming(){
  if(!upcomingNode)return;
@@ -165,7 +170,14 @@ async function loadUpcoming(){
   const payloads=await Promise.all(requests);
   const all=payloads.flatMap(extractFixtures);
   const fixtures=all.filter(m=>isSerieA(m)).sort((a,b)=>(matchDate(a)?.getTime()||0)-(matchDate(b)?.getTime()||0));
-  const unique=[...new Map(fixtures.map(m=>[String(getPath(m,["id","match_id","slug"])||JSON.stringify([m.home,m.away,matchDate(m)])),m])).values()];
+  const deduped=[...new Map(fixtures.map(m=>[String(getPath(m,["id","match_id","slug"])||JSON.stringify([m.home,m.away,matchDate(m)])),m])).values()];
+  const firstDate=deduped.map(matchDate).find(Boolean);
+  const firstRound=deduped.map(roundKey).find(Boolean)||"";
+  // Keep the remaining fixtures of the current matchday, not a rolling list of several rounds.
+  const currentRound=firstRound
+    ? deduped.filter(m=>roundKey(m)===firstRound)
+    : deduped.filter(m=>{const d=matchDate(m);return d&&firstDate&&d.getTime()>=firstDate.getTime()&&d.getTime()<=firstDate.getTime()+5*24*60*60*1000;});
+  const unique=currentRound;
   upcomingNode.replaceChildren();
   if(!unique.length){
    upcomingNode.innerHTML='<div class="empty-state"><h3>Calendario non ancora disponibile</h3><p>Non abbiamo ricevuto le prossime partite di Serie A dal servizio. Riproveremo automaticamente.</p></div>';
@@ -179,7 +191,7 @@ async function loadUpcoming(){
    const note=document.createElement("div");note.className="match-meta";note.textContent="La programmazione TV non è ancora verificata."
    card.append(top,matchup,tv,note);upcomingNode.append(card);
   });
-  upcomingStateNode.textContent="SportScore · "+unique.length+" partite";
+  upcomingStateNode.textContent="Giornata in corso · "+unique.length+" da giocare";
  }catch(error){
   upcomingStateNode.textContent="Calendario non disponibile";
   upcomingNode.innerHTML='<div class="empty-state"><h3>Non riesco a caricare il calendario</h3><p>Riproveremo automaticamente.</p></div>';
