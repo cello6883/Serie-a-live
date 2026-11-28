@@ -98,9 +98,9 @@ async function loadLive(){
       const home=document.createElement("div");home.className="team";home.textContent=teamName(getPath(m,["home_team","home","homeTeam","teams.home"]))||"Casa";
       const score=document.createElement("div");score.className="score";score.textContent=scoreText(m);
       const away=document.createElement("div");away.className="team";away.textContent=teamName(getPath(m,["away_team","away","awayTeam","teams.away"]))||"Trasferta";
-      const meta=document.createElement("div");meta.className="match-meta";meta.textContent=[m.status||"Diretta",m.time||""].filter(Boolean).join(" · ");
+      const meta=document.createElement("div");meta.className="match-meta";const statusValue=getPath(m,["status.name","status.type","status.short_name","status"])||"Diretta";const statusText=typeof statusValue==="object"?(statusValue.name||statusValue.type||"Diretta"):statusValue;meta.textContent=[statusText,m.time||""].filter(Boolean).join(" · ");
       card.append(home,score,away,meta);liveNode.append(card);
-      if(/live|in.progress|1st half|2nd half|half.time|in corso/i.test(String(meta.textContent))){
+      if(/live|in.progress|1st half|2nd half|half.time|in corso|1h|2h/i.test(String(statusText))){
         const events=await checkGoals(m);
         const visible=events.filter(e=>eventCategory(e)!=="other").slice(-4).map(eventText);
         if(visible.length)meta.textContent += " · "+visible.join(" · ");
