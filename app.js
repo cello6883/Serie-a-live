@@ -90,6 +90,60 @@ async function loadLive(){
   }finally{clearTimeout(timeout);}
 }
 
+const updatesNode=document.querySelector("#updates-matches");
+const updatesStateNode=document.querySelector("#updates-state");
+function isFinished(m){return /^(finished|full.?time|ft|ended|complete|completed)$/i.test(String(getPath(m,["status","status.name","status.type","state"])||""));}
+async function getScorers(m){
+ const slug=getPath(m,["slug","match_slug","url_slug"]);if(!slug)return [];
+ try{
+  const r=await fetch("https://sportscore.com/api/widget/match/?sport=football&slug="+encodeURIComponent(slug),{cache:"no-store"});
+  if(!r.ok)return [];
+  const events=flattenEvents(await r.json());
+  return events.filter(e=>/goal|penalty scored|own goal/i.test(String(e.type||e.event_type||e.detail||""))).map(e=>eventText(e)).filter(Boolean);
+ }catch{return [];}
+}
+async function loadUpdates(){
+ if(!updatesNode)return;
+ updatesStateNode.textContent="Aggiornamento risultati…";
+ try{
+  const today=new Date(),requests=[];
+  for(let i=1;i<=7;i++){
+   const d=new Date(today);d.setDate(today.getDate()-i);
+   const date=d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0");
+   const url="https://sportscore.com/api/v1/fixtures/?sport=football&date="+date+"&status=finished&competition="+SERIE_A_SLUG+"&limit=50&src=serie-a-live";
+   requests.push(fetch(url,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}));
+  }
+  const payloads=await Promise.all(requests);
+  const all=payloads.flatMap(extractFixtures);
+  const finished=all.filter(m=>isFinished(m)&&isSerieA(m)).sort((a,b)=>(matchDate(b)?.getTime()||0)-(matchDate(a)?.getTime()||0));
+  const unique=[...new Map(finished.map(m=>[String(getPath(m,["id","match_id","slug"])||JSON.stringify([teamName(m.home),teamName(m.away),matchDate(m)])),m])).values()].slice(0,20);
+  updatesNode.replaceChildren();
+  if(!unique.length){
+   updatesNode.innerHTML='<div class="empty-state"><h3>Nessun risultato recente</h3><p>Le partite concluse compariranno qui dopo il fischio finale.</p></div>';
+  }else{
+   const scorerLists=await Promise.all(unique.map(getScorers));
+   unique.forEach((m,index)=>{
+    const home=teamName(getPath(m,["home_team","home","homeTeam","teams.home"]))||"Casa";
+    const away=teamName(getPath(m,["away_team","away","awayTeam","teams.away"]))||"Trasferta";
+    const date=matchDate(m),card=document.createElement("article");card.className="match-card update-card";
+    const top=document.createElement("div");top.className="upcoming-date";top.textContent=date?date.toLocaleDateString("it-IT",{weekday:"long",day:"2-digit",month:"long"}):"Partita conclusa";
+    const homeNode=document.createElement("div");homeNode.className="team";homeNode.textContent=home;
+    const score=document.createElement("div");score.className="score";score.textContent=scoreText(m)==="vs"?"Risultato n.d.":scoreText(m);
+    const awayNode=document.createElement("div");awayNode.className="team";awayNode.textContent=away;
+    const meta=document.createElement("div");meta.className="match-meta";
+    const scorers=scorerLists[index];
+    meta.textContent=scorers.length?"Marcatori · "+scorers.join(" | "):"Marcatori non disponibili dal servizio dati.";
+    card.append(top,homeNode,score,awayNode,meta);updatesNode.append(card);
+   });
+  }
+  updatesStateNode.textContent="Ultimi 7 giorni · "+unique.length+" risultati";
+ }catch(error){
+  updatesStateNode.textContent="Aggiornamenti non disponibili";
+  updatesNode.innerHTML='<div class="empty-state"><h3>Risultati non raggiungibili</h3><p>Riproveremo automaticamente.</p></div>';
+  console.warn("Aggiornamenti Serie A:",error);
+ }
+}
+
 const upcomingNode=document.querySelector("#upcoming-matches");
 const upcomingStateNode=document.querySelector("#upcoming-state");
 function cleanTeamName(v){return teamName(v).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\b(fc|ac|as|us|bc|cfc|calcio|milano|turin)\b/g,"").replace(/\b(19\d{2}|20\d{2})\b/g,"").replace(/[^a-z0-9]/g,"");}
@@ -138,4 +192,4 @@ async function loadMatches(){
 }
 notifyButton.addEventListener("click",async()=>{if(!("Notification"in window)){notifyButton.textContent="Non supportate";return;}const permission=await Notification.requestPermission();notifyButton.textContent=permission==="granted"?"Notifiche autorizzate":"Notifiche non attive";notifyButton.disabled=permission==="granted";});
 if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
-loadMatches();loadLive();loadUpcoming();setInterval(loadMatches,60000);setInterval(loadLive,60000);setInterval(loadUpcoming,600000);
+loadMatches();loadLive();loadUpcoming();loadUpdates();setInterval(loadMatches,60000);setInterval(loadLive,60000);setInterval(loadUpcoming,600000);setInterval(loadUpdates,600000);
