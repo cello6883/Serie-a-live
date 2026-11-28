@@ -92,7 +92,7 @@ async function loadLive(){
 
 const updatesNode=document.querySelector("#updates-matches");
 const updatesStateNode=document.querySelector("#updates-state");
-function isFinished(m){return /^(finished|full.?time|ft|ended|complete|completed)$/i.test(String(getPath(m,["status","status.name","status.type","state"])||""));}
+function isFinished(m){return /^(finished|full.?time|ft|ended|complete|completed)$/i.test(String(getPath(m,["status.name","status.type","status","state"])||""));}
 async function getScorers(m){
  const slug=getPath(m,["slug","match_slug","url_slug"]);if(!slug)return [];
  try{
@@ -104,22 +104,38 @@ async function getScorers(m){
 }
 async function loadUpdates(){
  if(!updatesNode)return;
- updatesStateNode.textContent="Aggiornamento risultati…";
+ updatesStateNode.textContent="Aggiornamento risultati della giornata…";
  try{
   const today=new Date(),requests=[];
-  for(let i=1;i<=7;i++){
+  // Recupera sia le gare concluse sia quelle ancora da giocare: servono a riconoscere la giornata attuale.
+  for(let i=0;i<7;i++){
    const d=new Date(today);d.setDate(today.getDate()-i);
    const date=d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0");
-   const url="https://sportscore.com/api/v1/fixtures/?sport=football&date="+date+"&status=finished&competition="+SERIE_A_SLUG+"&limit=50&src=serie-a-live";
-   requests.push(fetch(url,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}));
+   requests.push(fetch("https://sportscore.com/api/v1/fixtures/?sport=football&date="+date+"&status=finished&competition="+SERIE_A_SLUG+"&limit=50&src=serie-a-live",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}));
+  }
+  for(let i=0;i<14;i++){
+   const d=new Date(today);d.setDate(today.getDate()+i);
+   const date=d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0");
+   requests.push(fetch("https://sportscore.com/api/v1/fixtures/?sport=football&date="+date+"&status=upcoming&competition="+SERIE_A_SLUG+"&limit=50&src=serie-a-live",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}));
   }
   const payloads=await Promise.all(requests);
-  const all=payloads.flatMap(extractFixtures);
-  const finished=all.filter(m=>isFinished(m)&&isSerieA(m)).sort((a,b)=>(matchDate(b)?.getTime()||0)-(matchDate(a)?.getTime()||0));
-  const unique=[...new Map(finished.map(m=>[String(getPath(m,["id","match_id","slug"])||JSON.stringify([teamName(m.home),teamName(m.away),matchDate(m)])),m])).values()].slice(0,20);
+  const finishedAll=payloads.slice(0,7).flatMap(extractFixtures).filter(m=>isFinished(m)&&isSerieA(m));
+  const upcomingAll=payloads.slice(7).flatMap(extractFixtures).filter(m=>isSerieA(m));
+  const dedupe=list=>[...new Map(list.map(m=>[String(getPath(m,["id","match_id","slug"])||JSON.stringify([teamName(m.home),teamName(m.away),matchDate(m)])),m])).values()];
+  const finished=dedupe(finishedAll),upcoming=dedupe(upcomingAll).sort((a,b)=>(matchDate(a)?.getTime()||0)-(matchDate(b)?.getTime()||0));
+  const currentRound=upcoming.map(roundKey).find(Boolean)||finished.slice().sort((a,b)=>(matchDate(b)?.getTime()||0)-(matchDate(a)?.getTime()||0)).map(roundKey).find(Boolean)||"";
+  let currentMatches;
+  if(currentRound){
+   currentMatches=finished.filter(m=>roundKey(m)===currentRound);
+  }else{
+   // Se il provider non espone il turno, limita i risultati alla finestra della giornata attorno alle prossime gare.
+   const anchor=matchDate(upcoming[0])||matchDate(finished.slice().sort((a,b)=>(matchDate(b)?.getTime()||0)-(matchDate(a)?.getTime()||0))[0]);
+   currentMatches=anchor?finished.filter(m=>{const d=matchDate(m);return d&&Math.abs(d.getTime()-anchor.getTime())<=5*24*60*60*1000;}):[];
+  }
+  const unique=currentMatches.sort((a,b)=>(matchDate(b)?.getTime()||0)-(matchDate(a)?.getTime()||0));
   updatesNode.replaceChildren();
   if(!unique.length){
-   updatesNode.innerHTML='<div class="empty-state"><h3>Nessun risultato recente</h3><p>Le partite concluse compariranno qui dopo il fischio finale.</p></div>';
+   updatesNode.innerHTML='<div class="empty-state"><h3>Nessun risultato concluso in questa giornata</h3><p>I risultati compariranno qui man mano che le partite della giornata termineranno.</p></div>';
   }else{
    const scorerLists=await Promise.all(unique.map(getScorers));
    unique.forEach((m,index)=>{
@@ -136,7 +152,7 @@ async function loadUpdates(){
     card.append(top,homeNode,score,awayNode,meta);updatesNode.append(card);
    });
   }
-  updatesStateNode.textContent="Ultimi 7 giorni · "+unique.length+" risultati";
+  updatesStateNode.textContent="Giornata in corso · "+unique.length+" risultati conclusi";
  }catch(error){
   updatesStateNode.textContent="Aggiornamenti non disponibili";
   updatesNode.innerHTML='<div class="empty-state"><h3>Risultati non raggiungibili</h3><p>Riproveremo automaticamente.</p></div>';
