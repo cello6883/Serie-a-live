@@ -184,7 +184,7 @@ const upcomingStateNode=document.querySelector("#upcoming-state");
 function cleanTeamName(v){return teamName(v).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\b(fc|ac|as|us|bc|cfc|calcio|milano|turin)\b/g,"").replace(/\b(19\d{2}|20\d{2})\b/g,"").replace(/[^a-z0-9]/g,"");}
 function tvInfo(){return "Emittente da confermare";}
 function matchDate(m){
- const raw=getPath(m,["start_time","kickoff","date","datetime","scheduled_at","start_at","fixture.date"]);
+ const raw=getPath(m,["matchDateUtc","matchDateLocal","start_time","kickoff","date","datetime","scheduled_at","start_at","fixture.date"]);
  if(!raw)return null;const d=new Date(raw);return Number.isNaN(d.getTime())?null:d;
 }
 function roundKey(m){
