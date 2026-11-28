@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-11-28T12:21:49.262Z",
+  "updatedAt": "2026-11-28T20:35:00.137Z",
   "date": "2026-11-28",
   "matches": [
     {
       "home": "Frosinone",
       "away": "Parma",
-      "score": "vs",
-      "status": "15:00",
+      "score": "3 - 0",
+      "status": "Terminata",
       "events": [],
       "date": "2026-11-28",
       "gameId": "seriea-20261128-par-fro"
@@ -14,8 +14,8 @@
     {
       "home": "Torino",
       "away": "Lazio",
-      "score": "vs",
-      "status": "18:00",
+      "score": "1 - 2",
+      "status": "Terminata",
       "events": [],
       "date": "2026-11-28",
       "gameId": "seriea-20261128-laz-tor"
@@ -24,7 +24,7 @@
       "home": "Internazionale",
       "away": "Genoa",
       "score": "vs",
-      "status": "20:45",
+      "status": "In corso (punteggio live non incluso nel piano gratuito)",
       "events": [],
       "date": "2026-11-28",
       "gameId": "seriea-20261128-gen-int"
