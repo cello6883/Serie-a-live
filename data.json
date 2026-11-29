@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-11-29T09:29:29.923Z",
+  "updatedAt": "2026-11-29T18:18:06.652Z",
   "date": "2026-11-29",
   "matches": [
     {
       "home": "Udinese",
       "away": "Fiorentina",
-      "score": "vs",
-      "status": "12:30",
+      "score": "1 - 0",
+      "status": "Terminata",
       "events": [],
       "date": "2026-11-29",
       "gameId": "seriea-20261129-fio-udi"
@@ -14,8 +14,8 @@
     {
       "home": "Sassuolo",
       "away": "Napoli",
-      "score": "vs",
-      "status": "15:00",
+      "score": "0 - 0",
+      "status": "Terminata",
       "events": [],
       "date": "2026-11-29",
       "gameId": "seriea-20261129-nap-sas"
@@ -24,7 +24,7 @@
       "home": "AS Roma",
       "away": "Monza",
       "score": "vs",
-      "status": "18:00",
+      "status": "In corso (punteggio live non incluso nel piano gratuito)",
       "events": [],
       "date": "2026-11-29",
       "gameId": "seriea-20261129-mon-roma"
