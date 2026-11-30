@@ -1,42 +1,24 @@
 {
-  "updatedAt": "2026-11-29T18:18:06.652Z",
-  "date": "2026-11-29",
+  "updatedAt": "2026-11-30T00:32:30.826Z",
+  "date": "2026-11-30",
   "matches": [
     {
-      "home": "Udinese",
-      "away": "Fiorentina",
-      "score": "1 - 0",
-      "status": "Terminata",
-      "events": [],
-      "date": "2026-11-29",
-      "gameId": "seriea-20261129-fio-udi"
-    },
-    {
-      "home": "Sassuolo",
-      "away": "Napoli",
-      "score": "0 - 0",
-      "status": "Terminata",
-      "events": [],
-      "date": "2026-11-29",
-      "gameId": "seriea-20261129-nap-sas"
-    },
-    {
-      "home": "AS Roma",
-      "away": "Monza",
+      "home": "Lecce",
+      "away": "Atalanta",
       "score": "vs",
-      "status": "In corso (punteggio live non incluso nel piano gratuito)",
+      "status": "18:30",
       "events": [],
-      "date": "2026-11-29",
-      "gameId": "seriea-20261129-mon-roma"
+      "date": "2026-11-30",
+      "gameId": "seriea-20261130-ata-lec"
     },
     {
-      "home": "Como",
-      "away": "Juventus",
+      "home": "Cagliari",
+      "away": "AC Milan",
       "score": "vs",
       "status": "20:45",
       "events": [],
-      "date": "2026-11-29",
-      "gameId": "seriea-20261129-juv-como"
+      "date": "2026-11-30",
+      "gameId": "seriea-20261130-mil-cag"
     }
   ],
   "standings": [
@@ -54,6 +36,18 @@
     },
     {
       "position": 2,
+      "team": "AS Roma",
+      "played": 13,
+      "wins": 10,
+      "draws": 3,
+      "losses": 0,
+      "goalsFor": 40,
+      "goalsAgainst": 11,
+      "goalDifference": 29,
+      "points": 33
+    },
+    {
+      "position": 3,
       "team": "Internazionale",
       "played": 13,
       "wins": 10,
@@ -63,18 +57,6 @@
       "goalsAgainst": 17,
       "goalDifference": 19,
       "points": 32
-    },
-    {
-      "position": 3,
-      "team": "AS Roma",
-      "played": 12,
-      "wins": 9,
-      "draws": 3,
-      "losses": 0,
-      "goalsFor": 36,
-      "goalsAgainst": 11,
-      "goalDifference": 25,
-      "points": 30
     },
     {
       "position": 4,
@@ -126,6 +108,18 @@
     },
     {
       "position": 8,
+      "team": "Napoli",
+      "played": 13,
+      "wins": 5,
+      "draws": 4,
+      "losses": 4,
+      "goalsFor": 19,
+      "goalsAgainst": 14,
+      "goalDifference": 5,
+      "points": 19
+    },
+    {
+      "position": 9,
       "team": "Bologna",
       "played": 13,
       "wins": 5,
@@ -135,18 +129,6 @@
       "goalsAgainst": 15,
       "goalDifference": 2,
       "points": 19
-    },
-    {
-      "position": 9,
-      "team": "Napoli",
-      "played": 12,
-      "wins": 5,
-      "draws": 3,
-      "losses": 4,
-      "goalsFor": 19,
-      "goalsAgainst": 14,
-      "goalDifference": 5,
-      "points": 18
     },
     {
       "position": 10,
@@ -198,18 +180,6 @@
     },
     {
       "position": 14,
-      "team": "Monza",
-      "played": 12,
-      "wins": 3,
-      "draws": 1,
-      "losses": 8,
-      "goalsFor": 20,
-      "goalsAgainst": 25,
-      "goalDifference": -5,
-      "points": 10
-    },
-    {
-      "position": 15,
       "team": "Lecce",
       "played": 12,
       "wins": 3,
@@ -221,31 +191,55 @@
       "points": 10
     },
     {
+      "position": 15,
+      "team": "Monza",
+      "played": 13,
+      "wins": 3,
+      "draws": 1,
+      "losses": 9,
+      "goalsFor": 20,
+      "goalsAgainst": 29,
+      "goalDifference": -9,
+      "points": 10
+    },
+    {
       "position": 16,
       "team": "Fiorentina",
-      "played": 12,
+      "played": 13,
       "wins": 2,
       "draws": 3,
-      "losses": 7,
+      "losses": 8,
       "goalsFor": 17,
-      "goalsAgainst": 28,
-      "goalDifference": -11,
+      "goalsAgainst": 29,
+      "goalDifference": -12,
       "points": 9
     },
     {
       "position": 17,
-      "team": "Sassuolo",
-      "played": 12,
+      "team": "Udinese",
+      "played": 13,
       "wins": 2,
-      "draws": 2,
+      "draws": 3,
+      "losses": 8,
+      "goalsFor": 14,
+      "goalsAgainst": 26,
+      "goalDifference": -12,
+      "points": 9
+    },
+    {
+      "position": 18,
+      "team": "Sassuolo",
+      "played": 13,
+      "wins": 2,
+      "draws": 3,
       "losses": 8,
       "goalsFor": 16,
       "goalsAgainst": 31,
       "goalDifference": -15,
-      "points": 8
+      "points": 9
     },
     {
-      "position": 18,
+      "position": 19,
       "team": "Parma",
       "played": 13,
       "wins": 2,
@@ -257,7 +251,7 @@
       "points": 8
     },
     {
-      "position": 19,
+      "position": 20,
       "team": "Venezia",
       "played": 13,
       "wins": 2,
@@ -267,21 +261,9 @@
       "goalsAgainst": 25,
       "goalDifference": -17,
       "points": 7
-    },
-    {
-      "position": 20,
-      "team": "Udinese",
-      "played": 12,
-      "wins": 1,
-      "draws": 3,
-      "losses": 8,
-      "goalsFor": 13,
-      "goalsAgainst": 26,
-      "goalDifference": -13,
-      "points": 6
     }
   ],
-  "standingsDate": "2026-11-29",
+  "standingsDate": "2026-11-30",
   "provider": "API Ninjas",
   "note": "Il piano gratuito mostra il risultato finale a partita conclusa; non fornisce punteggio live, minuto o eventi."
 }
