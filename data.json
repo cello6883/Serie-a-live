@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-11-30T08:59:34.795Z",
+  "updatedAt": "2026-11-30T22:23:41.110Z",
   "date": "2026-11-30",
   "matches": [
     {
       "home": "Lecce",
       "away": "Atalanta",
-      "score": "vs",
-      "status": "18:30",
+      "score": "1 - 2",
+      "status": "Terminata",
       "events": [],
       "date": "2026-11-30",
       "gameId": "seriea-20261130-ata-lec"
@@ -14,8 +14,8 @@
     {
       "home": "Cagliari",
       "away": "AC Milan",
-      "score": "vs",
-      "status": "20:45",
+      "score": "0 - 1",
+      "status": "Terminata",
       "events": [],
       "date": "2026-11-30",
       "gameId": "seriea-20261130-mil-cag"
