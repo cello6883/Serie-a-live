@@ -1,7 +1,17 @@
 {
-  "updatedAt": "2026-12-03T11:46:08.075Z",
-  "date": "2026-12-03",
-  "matches": [],
+  "updatedAt": "2026-12-04T07:41:15.871Z",
+  "date": "2026-12-04",
+  "matches": [
+    {
+      "home": "Bologna",
+      "away": "AS Roma",
+      "score": "vs",
+      "status": "20:45",
+      "events": [],
+      "date": "2026-12-04",
+      "gameId": "seriea-20261204-roma-bol"
+    }
+  ],
   "standings": [
     {
       "position": 1,
@@ -244,7 +254,7 @@
       "points": 7
     }
   ],
-  "standingsDate": "2026-12-03",
+  "standingsDate": "2026-12-04",
   "provider": "API Ninjas",
   "note": "Il piano gratuito mostra il risultato finale a partita conclusa; non fornisce punteggio live, minuto o eventi."
 }
