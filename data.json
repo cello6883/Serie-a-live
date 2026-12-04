@@ -1,15 +1,33 @@
 {
-  "updatedAt": "2026-12-04T16:47:05.100Z",
-  "date": "2026-12-04",
+  "updatedAt": "2026-12-04T23:43:27.650Z",
+  "date": "2026-12-05",
   "matches": [
     {
-      "home": "Bologna",
-      "away": "AS Roma",
+      "home": "Monza",
+      "away": "Como",
+      "score": "vs",
+      "status": "15:00",
+      "events": [],
+      "date": "2026-12-05",
+      "gameId": "seriea-20261205-como-mon"
+    },
+    {
+      "home": "Frosinone",
+      "away": "Internazionale",
+      "score": "vs",
+      "status": "18:00",
+      "events": [],
+      "date": "2026-12-05",
+      "gameId": "seriea-20261205-int-fro"
+    },
+    {
+      "home": "Napoli",
+      "away": "Lecce",
       "score": "vs",
       "status": "20:45",
       "events": [],
-      "date": "2026-12-04",
-      "gameId": "seriea-20261204-roma-bol"
+      "date": "2026-12-05",
+      "gameId": "seriea-20261205-lec-nap"
     }
   ],
   "standings": [
@@ -254,7 +272,7 @@
       "points": 7
     }
   ],
-  "standingsDate": "2026-12-04",
+  "standingsDate": "2026-12-05",
   "provider": "API Ninjas",
   "note": "Il piano gratuito mostra il risultato finale a partita conclusa; non fornisce punteggio live, minuto o eventi."
 }
