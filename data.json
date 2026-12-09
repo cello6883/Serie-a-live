@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-08T14:08:01.765Z",
-  "date": "2026-12-08",
+  "updatedAt": "2026-12-09T00:50:50.783Z",
+  "date": "2026-12-09",
   "matches": [],
   "standings": [
     {
@@ -244,7 +244,7 @@
       "points": 8
     }
   ],
-  "standingsDate": "2026-12-08",
+  "standingsDate": "2026-12-09",
   "provider": "API Ninjas",
   "note": "Il piano gratuito mostra il risultato finale a partita conclusa; non fornisce punteggio live, minuto o eventi."
 }
