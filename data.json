@@ -1,7 +1,17 @@
 {
-  "updatedAt": "2026-12-10T18:58:20.087Z",
-  "date": "2026-12-10",
-  "matches": [],
+  "updatedAt": "2026-12-11T09:40:41.453Z",
+  "date": "2026-12-11",
+  "matches": [
+    {
+      "home": "Udinese",
+      "away": "Frosinone",
+      "score": "vs",
+      "status": "20:45",
+      "events": [],
+      "date": "2026-12-11",
+      "gameId": "seriea-20261211-fro-udi"
+    }
+  ],
   "standings": [
     {
       "position": 1,
@@ -244,7 +254,7 @@
       "points": 8
     }
   ],
-  "standingsDate": "2026-12-10",
+  "standingsDate": "2026-12-11",
   "provider": "API Ninjas",
   "note": "Il piano gratuito mostra il risultato finale a partita conclusa; non fornisce punteggio live, minuto o eventi."
 }
