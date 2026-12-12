@@ -1,15 +1,33 @@
 {
-  "updatedAt": "2026-12-11T09:40:41.453Z",
-  "date": "2026-12-11",
+  "updatedAt": "2026-12-12T03:08:40.518Z",
+  "date": "2026-12-12",
   "matches": [
     {
-      "home": "Udinese",
-      "away": "Frosinone",
+      "home": "Cagliari",
+      "away": "Venezia",
+      "score": "vs",
+      "status": "15:00",
+      "events": [],
+      "date": "2026-12-12",
+      "gameId": "seriea-20261212-ven-cag"
+    },
+    {
+      "home": "Lecce",
+      "away": "Sassuolo",
+      "score": "vs",
+      "status": "18:00",
+      "events": [],
+      "date": "2026-12-12",
+      "gameId": "seriea-20261212-sas-lec"
+    },
+    {
+      "home": "Como",
+      "away": "Bologna",
       "score": "vs",
       "status": "20:45",
       "events": [],
-      "date": "2026-12-11",
-      "gameId": "seriea-20261211-fro-udi"
+      "date": "2026-12-12",
+      "gameId": "seriea-20261212-bol-como"
     }
   ],
   "standings": [
@@ -76,14 +94,14 @@
     {
       "position": 6,
       "team": "Frosinone",
-      "played": 14,
-      "wins": 7,
+      "played": 15,
+      "wins": 8,
       "draws": 3,
       "losses": 4,
-      "goalsFor": 32,
-      "goalsAgainst": 24,
-      "goalDifference": 8,
-      "points": 24
+      "goalsFor": 35,
+      "goalsAgainst": 26,
+      "goalDifference": 9,
+      "points": 27
     },
     {
       "position": 7,
@@ -232,13 +250,13 @@
     {
       "position": 19,
       "team": "Udinese",
-      "played": 14,
+      "played": 15,
       "wins": 2,
       "draws": 3,
-      "losses": 9,
-      "goalsFor": 14,
-      "goalsAgainst": 30,
-      "goalDifference": -16,
+      "losses": 10,
+      "goalsFor": 16,
+      "goalsAgainst": 33,
+      "goalDifference": -17,
       "points": 9
     },
     {
@@ -254,7 +272,7 @@
       "points": 8
     }
   ],
-  "standingsDate": "2026-12-11",
+  "standingsDate": "2026-12-12",
   "provider": "API Ninjas",
   "note": "Il piano gratuito mostra il risultato finale a partita conclusa; non fornisce punteggio live, minuto o eventi."
 }
