@@ -1,83 +1,53 @@
 {
-  "updatedAt": "2026-12-13T07:45:03.614Z",
-  "date": "2026-12-13",
+  "updatedAt": "2026-12-13T23:38:57.440Z",
+  "date": "2026-12-14",
   "matches": [
     {
-      "home": "Lazio",
-      "away": "AS Roma",
+      "home": "Atalanta",
+      "away": "Genoa",
       "score": "vs",
-      "status": "12:30",
+      "status": "18:30",
       "events": [],
-      "date": "2026-12-13",
-      "gameId": "seriea-20261213-roma-laz"
+      "date": "2026-12-14",
+      "gameId": "seriea-20261214-gen-ata"
     },
     {
-      "home": "Internazionale",
-      "away": "Torino",
-      "score": "vs",
-      "status": "15:00",
-      "events": [],
-      "date": "2026-12-13",
-      "gameId": "seriea-20261213-tor-int"
-    },
-    {
-      "home": "Parma",
-      "away": "Fiorentina",
-      "score": "vs",
-      "status": "18:00",
-      "events": [],
-      "date": "2026-12-13",
-      "gameId": "seriea-20261213-fio-par"
-    },
-    {
-      "home": "Napoli",
-      "away": "AC Milan",
+      "home": "Juventus",
+      "away": "Monza",
       "score": "vs",
       "status": "20:45",
       "events": [],
-      "date": "2026-12-13",
-      "gameId": "seriea-20261213-mil-nap"
+      "date": "2026-12-14",
+      "gameId": "seriea-20261214-mon-juv"
     }
   ],
   "standings": [
     {
       "position": 1,
       "team": "Lazio",
-      "played": 14,
-      "wins": 11,
+      "played": 15,
+      "wins": 12,
       "draws": 3,
       "losses": 0,
-      "goalsFor": 32,
-      "goalsAgainst": 12,
-      "goalDifference": 20,
-      "points": 36
+      "goalsFor": 34,
+      "goalsAgainst": 13,
+      "goalDifference": 21,
+      "points": 39
     },
     {
       "position": 2,
-      "team": "AS Roma",
-      "played": 14,
+      "team": "Internazionale",
+      "played": 15,
       "wins": 10,
-      "draws": 3,
+      "draws": 4,
       "losses": 1,
-      "goalsFor": 40,
-      "goalsAgainst": 12,
-      "goalDifference": 28,
-      "points": 33
+      "goalsFor": 43,
+      "goalsAgainst": 24,
+      "goalDifference": 19,
+      "points": 34
     },
     {
       "position": 3,
-      "team": "Internazionale",
-      "played": 14,
-      "wins": 10,
-      "draws": 3,
-      "losses": 1,
-      "goalsFor": 40,
-      "goalsAgainst": 21,
-      "goalDifference": 19,
-      "points": 33
-    },
-    {
-      "position": 4,
       "team": "AC Milan",
       "played": 14,
       "wins": 10,
@@ -86,6 +56,18 @@
       "goalsFor": 30,
       "goalsAgainst": 14,
       "goalDifference": 16,
+      "points": 33
+    },
+    {
+      "position": 4,
+      "team": "AS Roma",
+      "played": 15,
+      "wins": 10,
+      "draws": 3,
+      "losses": 2,
+      "goalsFor": 41,
+      "goalsAgainst": 14,
+      "goalDifference": 27,
       "points": 33
     },
     {
@@ -187,14 +169,14 @@
     {
       "position": 13,
       "team": "Torino",
-      "played": 14,
+      "played": 15,
       "wins": 4,
-      "draws": 3,
+      "draws": 4,
       "losses": 7,
-      "goalsFor": 18,
-      "goalsAgainst": 22,
+      "goalsFor": 21,
+      "goalsAgainst": 25,
       "goalDifference": -4,
-      "points": 15
+      "points": 16
     },
     {
       "position": 14,
@@ -223,13 +205,13 @@
     {
       "position": 16,
       "team": "Fiorentina",
-      "played": 14,
+      "played": 15,
       "wins": 3,
       "draws": 3,
-      "losses": 8,
+      "losses": 9,
       "goalsFor": 20,
-      "goalsAgainst": 30,
-      "goalDifference": -10,
+      "goalsAgainst": 31,
+      "goalDifference": -11,
       "points": 12
     },
     {
@@ -246,6 +228,18 @@
     },
     {
       "position": 18,
+      "team": "Parma",
+      "played": 15,
+      "wins": 3,
+      "draws": 2,
+      "losses": 10,
+      "goalsFor": 11,
+      "goalsAgainst": 26,
+      "goalDifference": -15,
+      "points": 11
+    },
+    {
+      "position": 19,
       "team": "Venezia",
       "played": 15,
       "wins": 3,
@@ -257,7 +251,7 @@
       "points": 11
     },
     {
-      "position": 19,
+      "position": 20,
       "team": "Udinese",
       "played": 15,
       "wins": 2,
@@ -267,21 +261,9 @@
       "goalsAgainst": 33,
       "goalDifference": -17,
       "points": 9
-    },
-    {
-      "position": 20,
-      "team": "Parma",
-      "played": 14,
-      "wins": 2,
-      "draws": 2,
-      "losses": 10,
-      "goalsFor": 10,
-      "goalsAgainst": 26,
-      "goalDifference": -16,
-      "points": 8
     }
   ],
-  "standingsDate": "2026-12-13",
+  "standingsDate": "2026-12-14",
   "provider": "API Ninjas",
   "note": "Il piano gratuito mostra il risultato finale a partita conclusa; non fornisce punteggio live, minuto o eventi."
 }
