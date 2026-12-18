@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-18T18:23:53.136Z",
+  "updatedAt": "2026-12-18T22:26:11.837Z",
   "date": "2026-12-18",
   "matches": [
     {
       "home": "Frosinone",
       "away": "Lazio",
-      "score": "vs",
-      "status": "In corso (punteggio live non incluso nel piano gratuito)",
+      "score": "2 - 6",
+      "status": "Terminata",
       "events": [],
       "date": "2026-12-18",
       "gameId": "seriea-20261218-laz-fro"
@@ -14,8 +14,8 @@
     {
       "home": "Lecce",
       "away": "Internazionale",
-      "score": "vs",
-      "status": "20:45",
+      "score": "1 - 5",
+      "status": "Terminata",
       "events": [],
       "date": "2026-12-18",
       "gameId": "seriea-20261218-int-lec"
