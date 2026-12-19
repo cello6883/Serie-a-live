@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-19T13:37:11.175Z",
+  "updatedAt": "2026-12-19T17:55:22.596Z",
   "date": "2026-12-19",
   "matches": [
     {
       "home": "Sassuolo",
       "away": "Parma",
-      "score": "vs",
-      "status": "15:00",
+      "score": "4 - 1",
+      "status": "Terminata",
       "events": [],
       "date": "2026-12-19",
       "gameId": "seriea-20261219-par-sas"
@@ -15,7 +15,7 @@
       "home": "AC Milan",
       "away": "Como",
       "score": "vs",
-      "status": "18:00",
+      "status": "In corso (punteggio live non incluso nel piano gratuito)",
       "events": [],
       "date": "2026-12-19",
       "gameId": "seriea-20261219-como-mil"
