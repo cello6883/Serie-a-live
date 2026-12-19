@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T17:55:22.596Z",
+  "updatedAt": "2026-12-19T21:06:00.277Z",
   "date": "2026-12-19",
   "matches": [
     {
@@ -14,8 +14,8 @@
     {
       "home": "AC Milan",
       "away": "Como",
-      "score": "vs",
-      "status": "In corso (punteggio live non incluso nel piano gratuito)",
+      "score": "1 - 1",
+      "status": "Terminata",
       "events": [],
       "date": "2026-12-19",
       "gameId": "seriea-20261219-como-mil"
@@ -24,7 +24,7 @@
       "home": "AS Roma",
       "away": "Juventus",
       "score": "vs",
-      "status": "20:45",
+      "status": "In corso (punteggio live non incluso nel piano gratuito)",
       "events": [],
       "date": "2026-12-19",
       "gameId": "seriea-20261219-juv-roma"
