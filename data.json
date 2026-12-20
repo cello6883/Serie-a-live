@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-20T10:40:43.956Z",
+  "updatedAt": "2026-12-20T16:01:21.264Z",
   "date": "2026-12-20",
   "matches": [
     {
       "home": "Fiorentina",
       "away": "Bologna",
-      "score": "vs",
-      "status": "12:30",
+      "score": "1 - 3",
+      "status": "Terminata",
       "events": [],
       "date": "2026-12-20",
       "gameId": "seriea-20261220-bol-fio"
@@ -14,8 +14,8 @@
     {
       "home": "Torino",
       "away": "Cagliari",
-      "score": "vs",
-      "status": "15:00",
+      "score": "1 - 0",
+      "status": "Terminata",
       "events": [],
       "date": "2026-12-20",
       "gameId": "seriea-20261220-cag-tor"
@@ -23,8 +23,8 @@
     {
       "home": "Venezia",
       "away": "Monza",
-      "score": "vs",
-      "status": "15:00",
+      "score": "1 - 2",
+      "status": "Terminata",
       "events": [],
       "date": "2026-12-20",
       "gameId": "seriea-20261220-mon-ven"
