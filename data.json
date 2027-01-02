@@ -1,7 +1,53 @@
 {
-  "updatedAt": "2027-01-01T19:40:15.563Z",
-  "date": "2027-01-01",
-  "matches": [],
+  "updatedAt": "2027-01-02T01:08:17.683Z",
+  "date": "2027-01-02",
+  "matches": [
+    {
+      "home": "Cagliari",
+      "away": "Genoa",
+      "score": "vs",
+      "status": "12:30",
+      "events": [],
+      "date": "2027-01-02",
+      "gameId": "seriea-20270102-gen-cag"
+    },
+    {
+      "home": "Fiorentina",
+      "away": "Lazio",
+      "score": "vs",
+      "status": "15:00",
+      "events": [],
+      "date": "2027-01-02",
+      "gameId": "seriea-20270102-laz-fio"
+    },
+    {
+      "home": "Torino",
+      "away": "Venezia",
+      "score": "vs",
+      "status": "15:00",
+      "events": [],
+      "date": "2027-01-02",
+      "gameId": "seriea-20270102-ven-tor"
+    },
+    {
+      "home": "AS Roma",
+      "away": "Frosinone",
+      "score": "vs",
+      "status": "18:00",
+      "events": [],
+      "date": "2027-01-02",
+      "gameId": "seriea-20270102-fro-roma"
+    },
+    {
+      "home": "Monza",
+      "away": "AC Milan",
+      "score": "vs",
+      "status": "20:45",
+      "events": [],
+      "date": "2027-01-02",
+      "gameId": "seriea-20270102-mil-mon"
+    }
+  ],
   "standings": [
     {
       "position": 1,
@@ -244,7 +290,7 @@
       "points": 11
     }
   ],
-  "standingsDate": "2027-01-01",
+  "standingsDate": "2027-01-02",
   "provider": "API Ninjas",
   "note": "Il piano gratuito mostra il risultato finale a partita conclusa; non fornisce punteggio live, minuto o eventi."
 }
